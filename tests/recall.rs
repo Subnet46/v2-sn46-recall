@@ -48,7 +48,7 @@ fn served(status: CompletionStatus, usage: Option<HopUsage>, own_output: u64) ->
 }
 
 fn done(recall: &mut Recall, id: u128, router: u16, at: u64) -> u64 {
-    let usage = HopUsage { prompt: 1_000, cached: 0, output: 40 };
+    let usage = HopUsage { prompt: 1_000, cached: 0, output: 40, reasoning: 0 };
     recall.record(entry(
         &envelope(id, router),
         served(CompletionStatus::Complete, Some(usage), 40),
@@ -76,7 +76,7 @@ fn an_entry_carries_the_envelopes_bounds_and_billing() {
 #[test]
 fn a_lost_hop_is_remembered_as_router_gone_with_the_usage_so_far() {
     let mut recall = Recall::new(8).unwrap();
-    let partial = HopUsage { prompt: 1_000, cached: 200, output: 12 };
+    let partial = HopUsage { prompt: 1_000, cached: 200, output: 12, reasoning: 0 };
     let gone = entry(&envelope(1, 1), served(CompletionStatus::RouterGone, Some(partial), 12), 10);
     recall.record(gone);
     let page = recall.page(RouterInstance::new(1), 0, None, 10);
