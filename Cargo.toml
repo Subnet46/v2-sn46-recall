@@ -10,10 +10,10 @@ workspace = true
 
 [dependencies]
 # The completion, query and page formats on the hop.
-sn46-hop = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "5a382801207124e2eaf081889c7e2c593edd60b4" }
+sn46-hop = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "8f6e195d51561e5f33b5486fcdf0bce970874dc6" }
 # The proxy's timings carried in each entry.
-sn46-log = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "5a382801207124e2eaf081889c7e2c593edd60b4" }
-sn46-types = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "5a382801207124e2eaf081889c7e2c593edd60b4" }
+sn46-log = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "8f6e195d51561e5f33b5486fcdf0bce970874dc6" }
+sn46-types = { git = "ssh://git@github.com/Subnet46/v2-sn46-shared.git", rev = "8f6e195d51561e5f33b5486fcdf0bce970874dc6" }
 # Module-owned error type (house rule).
 thiserror = "2"
 
